@@ -91,12 +91,13 @@ The application has two main tabs:
 
 3. **Enter Your Message**
    - Type or paste your message in the text area
+   - Multi-line messages are fully supported
    - The character counter shows how much space you're using
    - **Supported characters**:
      - Letters: A-Z (converted to uppercase)
      - Digits: 0-9
      - Punctuation: `. , ! ? ' " - : ; ( ) @ # $ % & + = /`
-     - Space
+     - Whitespace: space, newline, tab
 
 4. **Save the Stego Image**
    - Click "HIDE MESSAGE"
@@ -301,6 +302,9 @@ Hidden data structure in the image:
 | 0-25 | A-Z |
 | 26-35 | 0-9 |
 | 36-55 | `. , ! ? ' " - : ; ( ) @ # $ % & + = /` and space |
+| 56 | Newline (`\n`) |
+| 57 | Tab (`\t`) |
+| 58-254 | Reserved for future use |
 | 255 | Message terminator |
 
 ### Limitations

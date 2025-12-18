@@ -33,6 +33,12 @@ class TestValidation:
         assert is_valid
         assert len(errors) == 0
 
+    def test_valid_newline_and_tab(self):
+        """Test that newlines and tabs are valid."""
+        is_valid, errors = encoding.validate("HELLO\nWORLD\tTEST")
+        assert is_valid
+        assert len(errors) == 0
+
     def test_invalid_character(self):
         """Test that invalid characters are detected."""
         is_valid, errors = encoding.validate("ABC~123")
@@ -82,6 +88,16 @@ class TestEncoding:
         result = encoding.encode(".")
         assert result == bytes([37, 255])  # period=37
 
+    def test_encode_newline(self):
+        """Test encoding newline."""
+        result = encoding.encode("A\nB")
+        assert result == bytes([0, 56, 1, 255])  # A, newline, B
+
+    def test_encode_tab(self):
+        """Test encoding tab."""
+        result = encoding.encode("A\tB")
+        assert result == bytes([0, 57, 1, 255])  # A, tab, B
+
     def test_encode_mixed_content(self):
         """Test encoding mixed content."""
         result = encoding.encode("HELLO WORLD!")
@@ -127,6 +143,18 @@ class TestDecoding:
         data = bytes([7, 4, 11, 11, 14, 36, 22, 14, 17, 11, 3, 39, 255])
         result = encoding.decode(data)
         assert result == "HELLO WORLD!"
+
+    def test_decode_with_newline(self):
+        """Test decoding with newline."""
+        data = bytes([0, 56, 1, 255])
+        result = encoding.decode(data)
+        assert result == "A\nB"
+
+    def test_decode_with_tab(self):
+        """Test decoding with tab."""
+        data = bytes([0, 57, 1, 255])
+        result = encoding.decode(data)
+        assert result == "A\tB"
 
     def test_decode_stops_at_terminator(self):
         """Test that decoding stops at terminator."""

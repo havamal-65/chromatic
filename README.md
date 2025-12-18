@@ -46,10 +46,13 @@ python -m src.main
 
 ## Character Support
 
-Supports uppercase letters (A-Z), digits (0-9), and common punctuation:
-`. , ! ? ' " - : ; ( ) @ # $ % & + = /`
+Supports uppercase letters (A-Z), digits (0-9), common punctuation, newlines, and tabs:
+- Letters: `A-Z`
+- Digits: `0-9`
+- Punctuation: `. , ! ? ' " - : ; ( ) @ # $ % & + = /`
+- Whitespace: space, newline (`\n`), tab (`\t`)
 
-All letters are converted to uppercase during encoding.
+All letters are converted to uppercase during encoding. Multi-line messages are fully supported.
 
 ## Capacity
 

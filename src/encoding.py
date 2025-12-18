@@ -4,7 +4,7 @@ Character encoding and decoding module.
 Converts text to numeric values using the Chromatic character table:
 - 0-25: A-Z
 - 26-35: 0-9
-- 36-55: Punctuation and special characters
+- 36-57: Punctuation, special characters, newline, tab
 - 255: TERMINATOR
 """
 
@@ -23,7 +23,7 @@ CHAR_TABLE = {
     '0': 26, '1': 27, '2': 28, '3': 29, '4': 30,
     '5': 31, '6': 32, '7': 33, '8': 34, '9': 35,
 
-    # Special characters (36-55)
+    # Special characters (36-57)
     ' ': 36,   # space
     '.': 37,   # period
     ',': 38,   # comma
@@ -44,6 +44,8 @@ CHAR_TABLE = {
     '+': 53,   # plus
     '=': 54,   # equals
     '/': 55,   # slash
+    '\n': 56,  # newline
+    '\t': 57,  # tab
 }
 
 # Reverse mapping for decoding
