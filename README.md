@@ -68,6 +68,8 @@ Supports uppercase letters (A-Z), digits (0-9), common punctuation, newlines, an
 
 All letters are converted to uppercase during encoding. Multi-line messages are fully supported.
 
+**Automatic Cleaning:** The GUI automatically cleans pasted text, converting Unicode characters (en-dashes, curly quotes, etc.) to supported ASCII equivalents. Just paste and go!
+
 ## Capacity
 
 The maximum message length depends on image size:
