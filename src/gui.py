@@ -14,10 +14,34 @@ from PyQt6.QtWidgets import (
     QPushButton, QLabel, QTextEdit, QFileDialog, QTabWidget,
     QMessageBox, QFrame, QProgressDialog
 )
-from PyQt6.QtCore import Qt, QSize, pyqtSignal
+from PyQt6.QtCore import Qt, QSize, pyqtSignal, QMimeData
 from PyQt6.QtGui import QPixmap, QDragEnterEvent, QDropEvent
 
 from . import encoding, crypto, image
+from .text_cleaner import clean_text
+
+
+class CleaningTextEdit(QTextEdit):
+    """QTextEdit that automatically cleans pasted text to remove unsupported characters."""
+
+    def insertFromMimeData(self, source: QMimeData):
+        """Override paste to automatically clean text."""
+        if source.hasText():
+            # Get the pasted text
+            text = source.text()
+
+            # Clean it
+            cleaned = clean_text(text)
+
+            # Create new mime data with cleaned text
+            cleaned_mime = QMimeData()
+            cleaned_mime.setText(cleaned)
+
+            # Insert the cleaned text
+            super().insertFromMimeData(cleaned_mime)
+        else:
+            # For non-text data, use default behavior
+            super().insertFromMimeData(source)
 
 
 class DropLabel(QLabel):
@@ -130,8 +154,11 @@ class HideMessageTab(QWidget):
 
         # Message section
         layout.addWidget(QLabel("<b>Message to Hide:</b>"))
-        self.message_text = QTextEdit()
-        self.message_text.setPlaceholderText("Enter your message here...")
+        self.message_text = CleaningTextEdit()
+        self.message_text.setPlaceholderText(
+            "Enter your message here...\n\n"
+            "Tip: Unicode characters (like – ' ") are automatically cleaned when pasted!"
+        )
         self.message_text.textChanged.connect(self.update_char_count)
         layout.addWidget(self.message_text)
 
@@ -412,7 +439,7 @@ class RevealMessageTab(QWidget):
 
         # Result section
         layout.addWidget(QLabel("<b>Revealed Message:</b>"))
-        self.result_text = QTextEdit()
+        self.result_text = CleaningTextEdit()
         self.result_text.setReadOnly(True)
         self.result_text.setPlaceholderText("Hidden message will appear here...")
         layout.addWidget(self.result_text)
