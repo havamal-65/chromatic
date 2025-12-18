@@ -24,6 +24,20 @@ pip install -r requirements.txt
 python -m src.main
 ```
 
+### Clean Text (Remove Unsupported Characters)
+
+If you're copying text from PDFs or Word documents, use the text cleaner to remove Unicode characters:
+
+```bash
+# Clean a file
+python -m src.text_cleaner input.txt output.txt
+
+# Or pipe text
+python -m src.text_cleaner < input.txt > output.txt
+```
+
+This replaces en-dashes (–), curly quotes (' "), and other Unicode characters with ASCII equivalents.
+
 ### Hide a Message
 
 1. Select a cover image (PNG, JPG, BMP, etc.)
