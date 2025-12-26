@@ -59,8 +59,28 @@ def clean_text(text: str) -> str:
     # Normalize Unicode to decomposed form and remove combining characters
     text = unicodedata.normalize('NFKD', text)
 
-    # Filter to ASCII-compatible characters
-    # Keep only characters that are in our supported set
+    # Additional ASCII replacements for common markdown/formatting characters
+    ascii_replacements = {
+        '`': "'",  # backtick to quote
+        '*': '',   # asterisk (used for bold/italic) - remove
+        '_': '',   # underscore (used for italic) - remove
+        '[': '(',  # square brackets to parens
+        ']': ')',
+        '{': '(',  # curly braces to parens
+        '}': ')',
+        '<': '(',  # angle brackets to parens
+        '>': ')',
+        '|': '/',  # pipe to slash
+        '\\': '/', # backslash to slash
+        '^': '',   # caret - remove
+        '~': '-',  # tilde to hyphen
+    }
+
+    for old, new in ascii_replacements.items():
+        text = text.replace(old, new)
+
+    # Filter to only supported characters
+    # This is the definitive list from encoding.py
     supported_chars = set('ABCDEFGHIJKLMNOPQRSTUVWXYZ'
                          'abcdefghijklmnopqrstuvwxyz'
                          '0123456789'
